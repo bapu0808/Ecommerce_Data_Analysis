@@ -1,0 +1,14 @@
+KPI,Value
+Total orders (valid),98199
+Total orders (all statuses),99441
+"Total revenue (item price, R$)",13494400.74
+Total freight (R$),2241126.29
+Average order value (R$),137.42
+Unique customers (valid orders),94983
+Average review score (order level),4.117
+Late delivery rate (% of delivered),6.77
+Average delivery time (days),12.56
+Repeat customer rate (%),3.04
+Cancelled orders (% of all orders),0.629
+First purchase date,2016-09-04
+Last purchase date,2018-10-17

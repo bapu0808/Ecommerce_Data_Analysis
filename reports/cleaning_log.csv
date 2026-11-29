@@ -1,0 +1,12 @@
+table,issue,action,rows_affected,justification
+orders,missing order_delivered_customer_date,kept as NULL,2965,Order not delivered yet / cancelled / unavailable. Filling it would invent delivery events.
+orders,"delivered without delivery date, or delivered before purchase",flagged in delivery_date_anomaly,8,Kept for order counts; excluded from delivery-time metrics via is_delivered/is_late being NULL where dates are unusable.
+customers,inconsistent city text (case/accents/spaces),added standardised customer_city; original kept as customer_city_raw,0,Prevents the same city being counted as several; raw text preserved.
+products,missing product_category_name,category set to 'unknown' (flag category_missing=1); product kept,610,"Product still sold and has revenue; dropping it would understate sales. 'unknown' is an explicit, visible label."
+products,category present but no English translation,used the Portuguese name as category,13,Keeps the real category identity instead of discarding it.
+products,missing weight/dimensions/photo counts,kept as NULL (not imputed),611,Not used for KPIs; imputing would fabricate physical attributes.
+geolocation,exact duplicate rows,removed,261831,Exact duplicates add no information.
+geolocation,coordinates outside Brazil bounding box,excluded before computing ZIP centroids,33,Impossible coordinates for a Brazilian ZIP prefix would distort the map.
+payments,zero-value payments / 'not_defined' type / 0 installments,kept and flagged,11,Real source records; flags let analysts include or exclude them transparently.
+reviews,exact duplicate rows,removed,0,Exact duplicates add no information.
+reviews,review_id repeated across rows / orders with several reviews,kept all reviews; aggregated to order level before joining,547,Joining raw reviews to orders would duplicate order rows and inflate revenue. Order-level average is used instead.

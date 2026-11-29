@@ -1,0 +1,13 @@
+check,count
+delivered orders with no delivery date,8
+delivered before purchase (impossible),0
+approved before purchase (impossible),0
+order items with price <= 0,0
+order items with negative freight,0
+payments with value = 0,9
+payments with 0 installments,2
+payments with type 'not_defined',3
+review scores outside 1-5,0
+orders with more than one review,547
+review_id values used on more than one row,789
+customer_unique_id repeated across customer_id,3345

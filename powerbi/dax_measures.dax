@@ -1,0 +1,46 @@
+// ===== Measures for Ecommerce_Sales_Dashboard =====
+// Metric definitions match Python (notebook 04) and SQL (04_business_analysis.sql):
+//   valid order = status NOT IN (canceled, unavailable) AND >= 1 item
+//   revenue     = SUM(item price), excludes freight
+// Put all measures in a table called "_Measures" (Enter Data -> blank table).
+
+Total Orders       = CALCULATE ( DISTINCTCOUNT ( fact_orders[order_id] ), fact_orders[is_valid_order] = 1 )
+Total Orders (All) = DISTINCTCOUNT ( fact_orders[order_id] )
+Total Revenue      = CALCULATE ( SUM ( fact_orders[revenue] ), fact_orders[is_valid_order] = 1 )
+Total Freight      = CALCULATE ( SUM ( fact_orders[freight] ), fact_orders[is_valid_order] = 1 )
+Average Order Value = DIVIDE ( [Total Revenue], [Total Orders] )
+Total Customers    = CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_unique_id] ), fact_orders[is_valid_order] = 1 )
+Average Review Score = AVERAGE ( fact_orders[avg_review_score] )   // order-level; blanks ignored
+
+// ---- Delivery ----
+Delivered Orders = CALCULATE ( [Total Orders], fact_orders[is_delivered] = 1 )
+Late Orders      = CALCULATE ( [Total Orders], fact_orders[is_late] = 1 )
+Late Delivery Rate = DIVIDE ( [Late Orders], CALCULATE ( [Total Orders], NOT ISBLANK ( fact_orders[is_late] ) ) )
+Avg Delivery Days  = CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[is_delivered] = 1 )
+Avg Delay Days (late only) = CALCULATE ( AVERAGE ( fact_orders[delay_days] ), fact_orders[is_late] = 1 )
+
+// ---- Time intelligence (requires dim_date marked as Date table) ----
+Revenue PM  = CALCULATE ( [Total Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+Revenue MoM % = DIVIDE ( [Total Revenue] - [Revenue PM], [Revenue PM] )
+Revenue SPLY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+Revenue YoY % = DIVIDE ( [Total Revenue] - [Revenue SPLY], [Revenue SPLY] )
+Running Revenue = CALCULATE ( [Total Revenue], FILTER ( ALL ( dim_date[date] ), dim_date[date] <= MAX ( dim_date[date] ) ) )
+
+// ---- Contribution / ranking ----
+Revenue % of Total = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED () ) )
+Category Rank = RANKX ( ALLSELECTED ( dim_products[category] ), [Total Revenue], , DESC, Dense )
+
+// ---- Customers (customer_summary is one row per real person) ----
+Repeat Customers = CALCULATE ( DISTINCTCOUNT ( customer_summary[customer_unique_id] ), customer_summary[is_repeat_customer] = 1 )
+Repeat Customer Rate = DIVIDE ( [Repeat Customers], DISTINCTCOUNT ( customer_summary[customer_unique_id] ) )
+New Customer Orders    = CALCULATE ( [Total Orders], fact_orders[is_repeat_order] = 0 )
+Repeat Customer Orders = CALCULATE ( [Total Orders], fact_orders[is_repeat_order] = 1 )
+
+// ---- Items / products (fact_order_items grain = one item) ----
+Items Sold = CALCULATE ( COUNTROWS ( fact_order_items ), fact_order_items[is_valid_order] = 1 )
+Item Revenue = CALCULATE ( SUM ( fact_order_items[price] ), fact_order_items[is_valid_order] = 1 )
+Avg Item Price = DIVIDE ( [Item Revenue], [Items Sold] )
+
+// ---- Payments (fact_payments grain = one payment part) ----
+Payment Value = SUM ( fact_payments[payment_value] )
+Avg Installments = AVERAGE ( fact_payments[payment_installments] )

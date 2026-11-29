@@ -1,0 +1,27 @@
+# Raw & processed data (Olist dataset is CC BY-NC-SA 4.0 - do not redistribute; regenerate locally)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Office temp files
+~$*.xlsx
+~$*.pbix
+
+# Power BI local caches
+*.pbix.bak
+.pbi/

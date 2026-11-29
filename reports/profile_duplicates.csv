@@ -1,0 +1,10 @@
+dataset,rows,exact_duplicate_rows,key,rows_with_repeated_key,key_is_unique
+orders,99441,0,order_id,0,True
+customers,99441,0,customer_id,0,True
+order_items,112650,0,order_id+order_item_id,0,True
+payments,103886,0,order_id+payment_sequential,0,True
+reviews,99224,0,review_id,814,False
+products,32951,0,product_id,0,True
+sellers,3095,0,seller_id,0,True
+geolocation,1000163,261831,geolocation_zip_code_prefix,981148,False
+translation,71,0,product_category_name,0,True

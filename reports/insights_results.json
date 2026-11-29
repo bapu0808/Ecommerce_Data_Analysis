@@ -1,0 +1,480 @@
+{
+  "kpis": {
+    "Total orders (valid)": 98199,
+    "Total orders (all statuses)": 99441,
+    "Total revenue (item price, R$)": 13494400.74,
+    "Total freight (R$)": 2241126.29,
+    "Average order value (R$)": 137.42,
+    "Unique customers (valid orders)": 94983,
+    "Average review score (order level)": 4.117,
+    "Late delivery rate (% of delivered)": 6.77,
+    "Average delivery time (days)": 12.56,
+    "Repeat customer rate (%)": 3.04,
+    "Cancelled orders (% of all orders)": 0.629,
+    "First purchase date": "2016-09-04",
+    "Last purchase date": "2018-10-17"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "question": "Which months generate the highest revenue?",
+      "method": "Aggregated valid-order item revenue by purchase month; ranked months. Also averaged revenue by calendar month across full-coverage months to check seasonality.",
+      "result": {
+        "top_5_months": [
+          {
+            "month": "2017-11",
+            "revenue": 1003862.14,
+            "orders": 7421
+          },
+          {
+            "month": "2018-04",
+            "revenue": 993592.98,
+            "orders": 6919
+          },
+          {
+            "month": "2018-05",
+            "revenue": 992871.75,
+            "orders": 6833
+          },
+          {
+            "month": "2018-03",
+            "revenue": 981051.06,
+            "orders": 7168
+          },
+          {
+            "month": "2018-01",
+            "revenue": 945456.29,
+            "orders": 7187
+          }
+        ],
+        "calendar_months_by_avg_revenue": {
+          "11": 1003862.14,
+          "5": 748015.47,
+          "12": 742183.79
+        },
+        "like_for_like_growth": [
+          {
+            "from_year": 2016,
+            "to_year": 2017,
+            "months_compared": 1,
+            "months": "10",
+            "revenue_from": 44507.3,
+            "revenue_to": 660179.62,
+            "growth_pct": 1383.31
+          },
+          {
+            "from_year": 2017,
+            "to_year": 2018,
+            "months_compared": 8,
+            "months": "1, 2, 3, 4, 5, 6, 7, 8",
+            "revenue_from": 3080850.81,
+            "revenue_to": 7341037.41,
+            "growth_pct": 138.28
+          }
+        ]
+      },
+      "interpretation": "The highest-revenue month is 2017-11 (R$ 1,003,862). Like-for-like growth 2017->2018 over 8 shared months: 138.3%. Months with low order counts are excluded from growth statements.",
+      "recommendation": "Plan inventory, courier capacity and campaigns ahead of the peak months shown in the data; test whether peaks align with known sales events.",
+      "hypothesis": "Peak months may be driven by promotional events or platform growth rather than pure seasonality; with <= 2 years of data seasonality cannot be separated from growth."
+    },
+    {
+      "id": 2,
+      "question": "Which product categories generate the most revenue?",
+      "method": "Summed item price by English category for valid orders; computed revenue share and cumulative share (Pareto).",
+      "result": {
+        "top_5": [
+          {
+            "category": "health_beauty",
+            "revenue": 1255695.13,
+            "share_pct": 9.31,
+            "units": 9634
+          },
+          {
+            "category": "watches_gifts",
+            "revenue": 1198185.21,
+            "share_pct": 8.88,
+            "units": 5970
+          },
+          {
+            "category": "bed_bath_table",
+            "revenue": 1035964.06,
+            "share_pct": 7.68,
+            "units": 11097
+          },
+          {
+            "category": "sports_leisure",
+            "revenue": 979740.92,
+            "share_pct": 7.26,
+            "units": 8590
+          },
+          {
+            "category": "computers_accessories",
+            "revenue": 904322.02,
+            "share_pct": 6.7,
+            "units": 7781
+          }
+        ],
+        "categories_total": 74,
+        "categories_for_80pct_revenue": 18
+      },
+      "interpretation": "'health_beauty' is the largest category (9.31% of revenue). The top 5 categories hold 39.82%; 18 of 74 categories are needed to reach 80% of revenue.",
+      "recommendation": "Protect availability, pricing and seller quality in the top categories; review long-tail categories for pruning or bundling.",
+      "hypothesis": "Concentration may reflect marketing focus or seller base rather than customer demand."
+    },
+    {
+      "id": 3,
+      "question": "Which states contribute the most orders?",
+      "method": "Counted valid orders by customer state; computed share of orders and of revenue.",
+      "result": {
+        "top_5": [
+          {
+            "state": "SP",
+            "orders": 41125,
+            "order_share_pct": 41.88,
+            "revenue_share_pct": 38.27
+          },
+          {
+            "state": "RJ",
+            "orders": 12697,
+            "order_share_pct": 12.93,
+            "revenue_share_pct": 13.43
+          },
+          {
+            "state": "MG",
+            "orders": 11496,
+            "order_share_pct": 11.71,
+            "revenue_share_pct": 11.66
+          },
+          {
+            "state": "RS",
+            "orders": 5415,
+            "order_share_pct": 5.51,
+            "revenue_share_pct": 5.5
+          },
+          {
+            "state": "PR",
+            "orders": 4982,
+            "order_share_pct": 5.07,
+            "revenue_share_pct": 5.02
+          }
+        ],
+        "top_3_order_share_pct": 66.52,
+        "states": 27
+      },
+      "interpretation": "'SP' contributes 41.88% of orders; the top 3 states account for 66.52% of 98,199 orders across 27 states.",
+      "recommendation": "Prioritise logistics and marketing investment where volume is concentrated, and assess under-served states for growth potential.",
+      "hypothesis": "Low order counts in other states may reflect delivery cost/time (see Q7) rather than lack of demand."
+    },
+    {
+      "id": 4,
+      "question": "Which payment methods are most popular?",
+      "method": "Counted distinct valid orders using each method and summed payment value. Orders may use several methods, so order shares can exceed 100% in total.",
+      "result": {
+        "methods": [
+          {
+            "method": "credit_card",
+            "orders": 75614,
+            "pct_of_orders": 77.0,
+            "value_share_pct": 78.47
+          },
+          {
+            "method": "boleto",
+            "orders": 19535,
+            "pct_of_orders": 19.89,
+            "value_share_pct": 17.96
+          },
+          {
+            "method": "voucher",
+            "orders": 3745,
+            "pct_of_orders": 3.81,
+            "value_share_pct": 2.22
+          },
+          {
+            "method": "debit_card",
+            "orders": 1515,
+            "pct_of_orders": 1.54,
+            "value_share_pct": 1.35
+          }
+        ],
+        "credit_card_payments_with_installments_pct": 66.87
+      },
+      "interpretation": "'credit_card' is used in 77.00% of orders and carries 78.47% of payment value. 66.87% of credit-card payments use more than 1 installment.",
+      "recommendation": "Keep the dominant method frictionless; evaluate installment offers where they correlate with higher payment values.",
+      "hypothesis": "Installments may enable higher-ticket purchases, but the data shows association with payment size only, not causation."
+    },
+    {
+      "id": 5,
+      "question": "What percentage of customers make repeat purchases?",
+      "method": "Counted valid orders per real person (customer_unique_id, NOT customer_id); repeat = 2+ valid orders.",
+      "result": {
+        "customers": 94983,
+        "repeat_customers": 2887,
+        "repeat_pct": 3.04,
+        "segments": {
+          "Loyal buyer (3+ orders)": {
+            "customers": 236,
+            "customer_share_pct": 0.25,
+            "revenue_share_pct": 0.74
+          },
+          "One-time buyer": {
+            "customers": 92096,
+            "customer_share_pct": 96.96,
+            "revenue_share_pct": 94.44
+          },
+          "Repeat buyer (2 orders)": {
+            "customers": 2651,
+            "customer_share_pct": 2.79,
+            "revenue_share_pct": 4.82
+          }
+        }
+      },
+      "interpretation": "3.04% of 94,983 customers bought more than once. Repeat customers generate 5.56% of customer revenue.",
+      "recommendation": "Treat the repeat rate as the primary retention KPI and set a measurable target; build post-purchase journeys for one-time buyers.",
+      "hypothesis": "A low repeat rate can reflect marketplace behaviour (customers buy from different sellers/ categories) or tracking limits; the data cannot tell which."
+    },
+    {
+      "id": 6,
+      "question": "What is the average order value?",
+      "method": "AOV = total item revenue / number of valid orders. Also median order value and AOV by state (min 100 orders).",
+      "result": {
+        "aov": 137.42,
+        "median_order_value": 86.9,
+        "avg_items_per_order": 1.142,
+        "aov_incl_freight": 160.24
+      },
+      "interpretation": "AOV is R$ 137.42 (median R$ 86.90); the mean is above the median when a few large orders pull it up. AOV across states ranges from R$ 126 to R$ 216 (states with >= 100 orders).",
+      "recommendation": "Test bundles, free-shipping thresholds and cross-sell prompts to lift AOV; track AOV and conversion together.",
+      "hypothesis": "Higher AOV in some states may reflect different product mix or shipping thresholds."
+    },
+    {
+      "id": 7,
+      "question": "What is the late delivery percentage?",
+      "method": "Late = delivered DATE later than estimated DATE, among delivered orders with usable dates; broken down by state (min 100 delivered orders).",
+      "result": {
+        "delivered_orders_measured": 96470,
+        "late_pct": 6.77,
+        "avg_delivery_days": 12.56,
+        "avg_promised_days": 23.74,
+        "worst_states": [
+          {
+            "state": "AL",
+            "late_pct": 21.41,
+            "orders": 397
+          },
+          {
+            "state": "MA",
+            "late_pct": 17.43,
+            "orders": 717
+          },
+          {
+            "state": "SE",
+            "late_pct": 15.22,
+            "orders": 335
+          }
+        ],
+        "best_states": [
+          {
+            "state": "PR",
+            "late_pct": 4.04,
+            "orders": 4923
+          },
+          {
+            "state": "RO",
+            "late_pct": 2.88,
+            "orders": 243
+          },
+          {
+            "state": "AM",
+            "late_pct": 2.76,
+            "orders": 145
+          }
+        ]
+      },
+      "interpretation": "6.77% of 96,470 delivered orders arrived after the estimated date. Average delivery took 12.6 days vs 23.7 promised. Highest late rate: 'AL' (21.41%); lowest: 'AM' (2.76%).",
+      "recommendation": "Target the worst-performing regions/sellers with courier reviews or more realistic delivery estimates.",
+      "hypothesis": "Whether lateness comes from carriers, sellers' dispatch time or over-optimistic estimates cannot be separated with these columns alone."
+    },
+    {
+      "id": 8,
+      "question": "How do delivery delays affect customer reviews?",
+      "method": "Compared average review score for on-time vs late orders and by delay bucket; Spearman correlation between delay days and score. Association only.",
+      "result": {
+        "avg_score_on_time": 4.291,
+        "avg_score_late": 2.272,
+        "gap": 2.019,
+        "pct_low_scores_on_time": 9.23,
+        "pct_low_scores_late": 62.36,
+        "spearman_delay_vs_score": -0.176,
+        "by_bucket": [
+          {
+            "bucket": "1) Early by 8+ days",
+            "orders": 70929,
+            "avg_score": 4.317,
+            "low_score_pct": 8.94
+          },
+          {
+            "bucket": "2) Early by 1-7 days",
+            "orders": 17234,
+            "avg_score": 4.201,
+            "low_score_pct": 10.21
+          },
+          {
+            "bucket": "3) On estimated date",
+            "orders": 1280,
+            "avg_score": 4.036,
+            "low_score_pct": 12.27
+          },
+          {
+            "bucket": "4) Late 1-3 days",
+            "orders": 1852,
+            "avg_score": 3.291,
+            "low_score_pct": 32.18
+          },
+          {
+            "bucket": "5) Late 4-7 days",
+            "orders": 1748,
+            "avg_score": 2.106,
+            "low_score_pct": 67.56
+          },
+          {
+            "bucket": "6) Late 8+ days",
+            "orders": 2781,
+            "avg_score": 1.698,
+            "low_score_pct": 79.18
+          }
+        ]
+      },
+      "interpretation": "Late orders average 2.27 stars vs 4.29 for on-time orders (gap 2.02). 62.4% of late orders get 1-2 stars vs 9.2% of on-time orders. Spearman correlation between delay days and score: -0.18.",
+      "recommendation": "Treat on-time delivery as a review-score lever: proactive delay notifications, realistic estimates, compensation for severely late orders.",
+      "hypothesis": "Lateness probably lowers satisfaction, but other factors (product quality, wrong items) also affect reviews and are correlated with lateness in ways this dataset cannot isolate."
+    },
+    {
+      "id": 9,
+      "question": "Which categories need business improvement?",
+      "method": "Among categories with >= 200 orders, ranked by average order-level review score (one row per category-order), with late-delivery rate and revenue share for context.",
+      "result": {
+        "overall_avg_review": 4.117,
+        "categories_considered": 44,
+        "lowest_rated": [
+          {
+            "category": "office_furniture",
+            "avg_review": 3.617,
+            "late_pct": 8.05,
+            "orders": 1272,
+            "revenue_share_pct": 2.03
+          },
+          {
+            "category": "audio",
+            "avg_review": 3.842,
+            "late_pct": 11.78,
+            "orders": 349,
+            "revenue_share_pct": 0.38
+          },
+          {
+            "category": "home_confort",
+            "avg_review": 3.863,
+            "late_pct": 9.44,
+            "orders": 397,
+            "revenue_share_pct": 0.43
+          },
+          {
+            "category": "unknown",
+            "avg_review": 3.935,
+            "late_pct": 7.26,
+            "orders": 1437,
+            "revenue_share_pct": 1.32
+          },
+          {
+            "category": "fixed_telephony",
+            "avg_review": 3.943,
+            "late_pct": 4.72,
+            "orders": 214,
+            "revenue_share_pct": 0.43
+          }
+        ]
+      },
+      "interpretation": "Among 44 categories with enough volume, the lowest rated is 'office_furniture' at 3.62 stars (overall 4.12). The five lowest-rated categories together hold 4.59% of revenue.",
+      "recommendation": "Investigate the lowest-rated high-revenue categories first: read review comments, check seller quality and delivery performance, and set category-level quality targets.",
+      "hypothesis": "Low ratings may come from product quality, wrong expectations, sizing/fit issues or delivery - review text analysis would be needed to confirm."
+    },
+    {
+      "id": 10,
+      "question": "What strategies could improve customer retention and revenue?",
+      "method": "Measured the repeat rate by the customer's FIRST-order review score and first-order lateness, the time to a second order, and the revenue share of repeat customers.",
+      "result": {
+        "repeat_rate_by_first_review": {
+          "1-2 stars": {
+            "repeat_rate_pct": 2.8,
+            "customers": 13095
+          },
+          "2-3 stars": {
+            "repeat_rate_pct": 3.06,
+            "customers": 7808
+          },
+          "3-4 stars": {
+            "repeat_rate_pct": 2.82,
+            "customers": 18469
+          },
+          "4-5 stars": {
+            "repeat_rate_pct": 3.16,
+            "customers": 54911
+          }
+        },
+        "repeat_rate_first_order_on_time_pct": 3.06,
+        "repeat_rate_first_order_late_pct": 2.54,
+        "median_days_to_second_order": 28.0,
+        "repeat_share_of_revenue_pct": 5.56
+      },
+      "interpretation": "Repeat rate is 3.06% after an on-time first order vs 2.54% after a late one. Repeat rate by first-order rating: 1-2 stars: 2.80%; 2-3 stars: 3.06%; 3-4 stars: 2.82%; 4-5 stars: 3.16%. Customers who return do so after a median of 28 days.",
+      "recommendation": "Hypothesis-driven actions to TEST (A/B): (1) fix delivery reliability for first orders; (2) follow-up offers timed near the median time-to-second-order; (3) recover low-rated first orders quickly (service contact/voucher); (4) loyalty or subscription incentives for categories with natural repurchase; (5) raise AOV with bundles/free-shipping thresholds.",
+      "hypothesis": "All five strategies are hypotheses. The data shows associations between first-order experience and repeat behaviour, not that improving them would cause more repeat purchases."
+    }
+  ],
+  "extra": {
+    "revenue_share_top_states_pct": {
+      "SP": 38.27,
+      "RJ": 13.43,
+      "MG": 11.66,
+      "RS": 5.5,
+      "PR": 5.02
+    },
+    "avg_price_by_top_categories": {
+      "bed_bath_table": 93.36,
+      "computers_accessories": 116.22,
+      "health_beauty": 130.34,
+      "sports_leisure": 114.06,
+      "watches_gifts": 200.7
+    },
+    "avg_freight_pct_of_price": 16.61,
+    "orders_with_multiple_items_pct": 9.94
+  },
+  "like_for_like_growth": [
+    {
+      "from_year": 2016,
+      "to_year": 2017,
+      "months_compared": 1,
+      "months": "10",
+      "revenue_from": 44507.3,
+      "revenue_to": 660179.62,
+      "growth_pct": 1383.31
+    },
+    {
+      "from_year": 2017,
+      "to_year": 2018,
+      "months_compared": 8,
+      "months": "1, 2, 3, 4, 5, 6, 7, 8",
+      "revenue_from": 3080850.81,
+      "revenue_to": 7341037.41,
+      "growth_pct": 138.28
+    }
+  ],
+  "definitions": {
+    "valid_order": "status not in (canceled, unavailable) and >= 1 item",
+    "revenue": "sum of item price (excl. freight) on valid orders",
+    "customer": "customer_unique_id",
+    "repeat_customer": ">= 2 valid orders",
+    "late": "delivered date > estimated date (calendar days)",
+    "min_orders_month_for_growth": 100,
+    "min_orders_category_for_ranking": 200
+  }
+}

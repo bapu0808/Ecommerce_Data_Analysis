@@ -1,0 +1,6 @@
+check,count
+orders with no items,775
+orders with no payments,1
+orders with no reviews,768
+product categories missing from translation file,2
+customer ZIP prefixes not in geolocation,278
