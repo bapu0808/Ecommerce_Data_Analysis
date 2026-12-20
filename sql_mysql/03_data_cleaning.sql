@@ -42,6 +42,9 @@ TRUNCATE TABLE stg_order_payments;
 TRUNCATE TABLE stg_order_reviews;
 TRUNCATE TABLE stg_geolocation;
 
+set global local_infile = 1;
+show global variables like 'local_infile';
+
 -- OPTIONALLY ENCLOSED BY '"' + ESCAPED BY '"' handles commas, doubled quotes and
 -- line-breaks inside quoted review comments. utf8mb4 keeps Portuguese accents.
 LOAD DATA LOCAL INFILE 'C:/Olist/raw/olist_customers_dataset.csv'
